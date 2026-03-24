@@ -1,14 +1,14 @@
 <img width="825" height="490" alt="image" src="https://github.com/user-attachments/assets/556bc7a4-15be-4165-8e90-39997e2cbaae" />
 # T1110-003-Lab 
-# 🧪 CyberDefenders Lab: Investigación de Password Spraying
+#  CyberDefenders Lab: Investigación de Password Spraying
 
-## 📌 Escenario
+##  Escenario
 
 En este laboratorio se analizan logs de autenticación de Windows para investigar un ataque de fuerza bruta del tipo **password spraying**. El objetivo es identificar el comportamiento del atacante, las cuentas comprometidas y las debilidades de seguridad a partir de los registros del sistema.
 
 ---
 
-## 🎯 Objetivos
+##  Objetivos
 
 * Identificar intentos de inicio de sesión fallidos y exitosos
 * Determinar el método y protocolo del ataque
@@ -17,7 +17,7 @@ En este laboratorio se analizan logs de autenticación de Windows para investiga
 
 ---
 
-## 🛠 Herramientas utilizadas
+##  Herramientas utilizadas
 
 * Visor de eventos de Windows
 * Técnicas de análisis de logs
@@ -25,21 +25,20 @@ En este laboratorio se analizan logs de autenticación de Windows para investiga
 
 ---
 
-## 🔍 Análisis
+##  Análisis
 
-### 🔹 Último usuario autenticado
+###  Último usuario autenticado
 
 El último inicio de sesión exitoso registrado corresponde a:
 
-➡️ **administrator**
+**administrator**
 
 ---
 
 ### 🔹 Tipo de logon en los intentos fallidos
 
 Los intentos fallidos presentan:
-
-➡️ **Logon Type 3**
+**Logon Type 3**
 
 Esto indica:
 
@@ -48,11 +47,11 @@ Esto indica:
 
 ---
 
-### 🔹 Protocolo utilizado en el ataque
+###  Protocolo utilizado en el ataque
 
 El atacante intentó autenticarse mediante:
 
-➡️ **RDP (Remote Desktop Protocol)**
+ **RDP (Remote Desktop Protocol)**
 
 Esto sugiere:
 
@@ -61,11 +60,11 @@ Esto sugiere:
 
 ---
 
-### 🔹 Cuentas comprometidas
+###  Cuentas comprometidas
 
 El atacante logró acceder a:
 
-➡️ **6 cuentas de usuario**
+ **6 cuentas de usuario**
 
 Esto indica:
 
@@ -78,7 +77,7 @@ Esto indica:
 
 Según Microsoft, el código Sub Status indica:
 
-➡️ **Inicio de sesión con contraseña incorrecta o mal escrita**
+ **Inicio de sesión con contraseña incorrecta o mal escrita**
 
 Esto es coherente con:
 
@@ -90,7 +89,7 @@ Esto es coherente con:
 
 El ataque de fuerza bruta tuvo una duración de:
 
-➡️ **05:48 (MM:SS)**
+**05:48 (MM:SS)**
 
 Esto indica:
 
@@ -99,11 +98,11 @@ Esto indica:
 
 ---
 
-### 🔹 Tiempo hasta nuevo acceso
+###  Tiempo hasta nuevo acceso
 
 El atacante volvió a iniciar sesión tras:
 
-➡️ **11 minutos**
+ **11 minutos**
 
 Esto sugiere:
 
@@ -116,7 +115,7 @@ Esto sugiere:
 
 El sistema utiliza la política:
 
-➡️ **Account Lockout**
+ **Account Lockout**
 
 Esta política:
 
@@ -125,7 +124,7 @@ Esta política:
 
 ---
 
-## 🚨 Hallazgos
+##  Hallazgos
 
 ### Indicadores de Compromiso (IOCs)
 
@@ -136,7 +135,7 @@ Esta política:
 
 ---
 
-## 🧠 Mapeo MITRE ATT&CK
+##  Mapeo MITRE ATT&CK
 
 * **T1110.003 – Password Spraying**
 * **T1078 – Valid Accounts**
@@ -144,11 +143,11 @@ Esta política:
 
 ---
 
-## 📊 Conclusión
+##  Conclusión
 
 El análisis revela un ataque de tipo password spraying, donde el atacante utilizó una misma contraseña (o un pequeño conjunto) contra múltiples cuentas a través de RDP. A pesar de existir una política de bloqueo de cuentas, el atacante logró evitarla distribuyendo los intentos entre varios usuarios, consiguiendo comprometer 6 cuentas.
 
-🔐 Recomendaciones
+ Recomendaciones
 
 - Implementar contraseñas robustas y únicas
 
@@ -160,7 +159,7 @@ El análisis revela un ataque de tipo password spraying, donde el atacante utili
 
 - Detectar patrones de intentos distribuidos
 
-💡 Detección
+ Detección
 
 Picos de fallos de login en múltiples usuarios
 
